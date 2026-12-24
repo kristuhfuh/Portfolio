@@ -104,7 +104,8 @@ export function getReviewedProject(project) {
   if (!copy) return project
   const result = { ...project }
   for (const [field, versions] of Object.entries(reviewedVersions[project.slug])) {
-    const version = fingerprint(project[field])
+    // The editor saves untouched empty fields as ""; treat that like a missing field.
+    const version = fingerprint(project[field] === '' ? undefined : project[field])
     if (!versions.includes(version)) continue
     if (field === 'challenge') result[field] = project[field].replace('Drop-off was highest at the payment step.', copy.challenge)
     else if (field === 'chapters') result[field] = project[field].map((chapter, index) => index === 1 ? { ...chapter, body: copy[field][index].body } : chapter)

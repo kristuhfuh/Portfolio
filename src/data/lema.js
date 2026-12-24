@@ -107,7 +107,7 @@ I also standardized pagination and corrected sticky detail rails so they clear t
     { label: 'Row actions', before: '3–4 inline buttons', after: '1 contextual menu', note: 'Implementation comparison. Available actions still follow record state and visibility rules.' },
     { label: 'Appraisal publishing blockers', before: '290 repeated rows', after: '2 issue cards', note: 'The documented example cycle contains 145 employees with 0 appraisals published. This describes the presentation of blockers.' },
     { label: 'Employee selection', before: '500-option native select', after: 'Substring search', note: 'The report demonstrates matches after 2–3 keystrokes. Completion time and search success need user testing.' },
-    { label: 'Employees-directory critique', before: '21 / 40', after: '27 / 40', note: 'Internal design-health score from a /critique review of the directory. Evidence type: heuristic assessment.' },
+    { label: 'Employees-directory critique', before: '21 / 40', after: '27 / 40', note: 'Internal design-health score from a heuristic review of the directory. Evidence type: heuristic assessment.' },
   ],
   images: [],
   metrics: [{ value: '12', label: 'Weeks of iteration' }, { value: '7', label: 'Operational areas' }],
