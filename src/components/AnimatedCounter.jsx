@@ -1,63 +1,41 @@
 import { useRef, useEffect, useState } from 'react'
 import { useInView } from 'framer-motion'
+import { useMotionPreference } from '../lib/motion.js'
 
-// Animates a number from 0 to target when scrolled into view.
-// Accepts numeric strings like "94", "40", or strings with non-digits like "4.7★"
-// For non-pure-numeric values, renders them instantly without counting.
+// The real number is always in the page (for readers, crawlers, link previews
+// and no-JS visitors). The count-up only plays when the stat scrolls into view.
 export default function AnimatedCounter({ value, duration = 1.4, suffix = '' }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-10%' })
-  const animatedRef = useRef(false)
+  const reduced = useMotionPreference()
+  const text = String(value ?? '')
+  const numericValue = parseFloat(text)
+  const animatable = /^\d+(\.\d+)?$/.test(text) && numericValue > 0
+  const [display, setDisplay] = useState(text)
 
-  const numericValue = parseFloat(String(value).replace(/[^0-9.]/g, ''))
-  const isPureNumeric = !isNaN(numericValue) && /^\d+(\.\d+)?$/.test(String(value))
-  const [displayVal, setDisplayVal] = useState(isPureNumeric ? 0 : value)
+  useEffect(() => setDisplay(text), [text])
 
-  const runAnimation = () => {
-    if (animatedRef.current) return
-    animatedRef.current = true
-    let startTime = null
-    const step = (timestamp) => {
-      if (!startTime) startTime = timestamp
-      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1)
+  useEffect(() => {
+    if (!inView || !animatable || reduced) return undefined
+    let frame = 0
+    let start = null
+    const decimals = numericValue % 1 === 0 ? 0 : 1
+    const step = timestamp => {
+      if (start === null) start = timestamp
+      const progress = Math.min((timestamp - start) / (duration * 1000), 1)
       const eased = 1 - Math.pow(1 - progress, 4)
-      const current = eased * numericValue
-      const formatted = numericValue % 1 === 0
-        ? Math.round(current).toString()
-        : current.toFixed(1)
-      setDisplayVal(formatted)
-      if (progress < 1) requestAnimationFrame(step)
+      setDisplay((eased * numericValue).toFixed(decimals))
+      if (progress < 1) frame = requestAnimationFrame(step)
+      else setDisplay(text)
     }
-    requestAnimationFrame(step)
-  }
-
-  useEffect(() => {
-    if (inView && isPureNumeric) runAnimation()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, isPureNumeric])
-
-  // Safety net: useInView sometimes misses elements that are already in the viewport
-  // at mount (hydration race / IntersectionObserver timing). After a short grace period,
-  // check the real bounding rect - only animate if the element truly is visible, so we
-  // don't kill the scroll-in animation for counters below the fold.
-  useEffect(() => {
-    if (!isPureNumeric) return
-    const t = setTimeout(() => {
-      if (animatedRef.current) return
-      const el = ref.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      const viewportHeight = window.innerHeight || document.documentElement.clientHeight
-      const isVisible = rect.top < viewportHeight && rect.bottom > 0
-      if (isVisible) runAnimation()
-    }, 1200)
-    return () => clearTimeout(t)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPureNumeric])
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [inView, animatable, reduced, numericValue, duration, text])
 
   return (
     <span ref={ref} className="tabular-nums">
-      {displayVal}{suffix}
+      <span aria-hidden="true">{display}{suffix}</span>
+      <span className="sr-only">{text}{suffix}</span>
     </span>
   )
 }

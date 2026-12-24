@@ -56,8 +56,8 @@ export default function Experience() {
                         {word}
                       </motion.span>
                     </span>
-                  ))}
-                  {headingWords.length > 0 && <br />}
+                  )).flatMap((node, i) => i ? [' ', node] : [node])}
+                  {headingWords.length > 0 && <>{' '}<br /></>}
                   <span className="inline-block overflow-hidden" style={{ verticalAlign: 'bottom' }}>
                     <motion.span
                       className="inline-block text-accent"

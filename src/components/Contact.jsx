@@ -291,6 +291,13 @@ export default function Contact() {
               {links.filter(link => { const value = content[link.key]; if (!value) return false; if (link.key === 'email') return true; try { return !!safeLink(value) && new URL(value).pathname !== '/' } catch { return false } }).map((l, idx) => {
                 const value = content[l.key] || ''
                 const href = l.prefix ? l.prefix + value : value
+                const display = (() => {
+                  if (l.key === 'email') return value
+                  try {
+                    const handle = new URL(value).pathname.split('/').filter(Boolean).pop() || ''
+                    return l.key === 'twitter' || l.key === 'x' ? `@${handle.replace(/^@/, '')}` : handle
+                  } catch { return value }
+                })()
                 return (
                   <motion.li
                     key={l.label}
@@ -304,11 +311,11 @@ export default function Contact() {
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group flex items-center justify-between py-6 transition-[color,transform] duration-150 hover:text-accentSoft active:scale-[0.99]"
+                      className="group flex items-center justify-between gap-6 py-6 transition-[color,transform] duration-150 hover:text-accentSoft active:scale-[0.99]"
                     >
-                      <span className="label">{l.label}</span>
+                      <span className="label shrink-0">{l.label}</span>
                       <span className="flex items-center gap-4 font-display text-xl tracking-tighter2 md:text-2xl">
-                        <span className="max-w-[200px] truncate md:max-w-none">{value}</span>
+                        <span className="min-w-0 break-all text-right sm:break-normal">{display}{l.key !== 'email' && <span className="sr-only"> (opens in a new tab)</span>}</span>
                         <svg
                           width="14"
                           height="14"

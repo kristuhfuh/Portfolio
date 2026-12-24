@@ -62,7 +62,7 @@ function DesignCard({ item, index }) {
         )}
         {link && (
           <span
-            className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-cream/70"
+            className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-cream/70"
             style={{
               fontFamily: "'JetBrains Mono', monospace",
               transform: hovered ? 'translateY(0)' : 'translateY(6px)',

@@ -3,6 +3,8 @@ import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'fram
 import { useMotionPreference as useReducedMotion } from '../lib/motion.js'
 import { getPageContent } from '../lib/cms.js'
 import { Arrow, Burst } from './DesignMarks.jsx'
+import { getSelectedProjects } from '../lib/projectLibrary.js'
+import ProjectLink from './ProjectLink.jsx'
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -45,6 +47,7 @@ export default function Hero() {
   const ref = useRef(null)
   const reduced = useReducedMotion()
   const hero = getPageContent('hero')
+  const featured = getSelectedProjects().slice(0, 3)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const artY = useTransform(scrollYProgress, [0, 1], [0, -65])
   const headline = String(hero.headline || 'Christopher Akpoguma').replace(/\s+/g, ' ').trim()
@@ -58,19 +61,19 @@ export default function Hero() {
     <section ref={ref} className="poet-hero" aria-labelledby="hero-heading">
       <div className="hero-topline">
         <span><span className="availability-dot" />{hero.openTo || 'Open for a good collaboration'}</span>
-        <span>{hero.location} <span className="hero-timezone">↗ {hero.timezoneLabel}</span></span>
+        <span>{hero.location} <span className="hero-timezone" aria-hidden="true">·</span> <span className="hero-timezone">{hero.timezoneLabel}</span></span>
       </div>
       <div className="hero-composition">
         <div className="hero-copy">
           <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="hero-intro">
             {headline.replace(/\.$/, '')}.<br /><span>{hero.roleLabel}</span>
           </motion.p>
-          <h1 id="hero-heading" className="hero-title" aria-label={headingLines.join(' ')}>{headingLines.map((line, index) => { const words = line.split(' '); const last = index === headingLines.length - 1; return <span className="hero-line" key={index}><motion.span initial={{ y: reduced ? 0 : '110%' }} animate={{ y: 0 }} transition={{ duration: reduced ? 0 : 0.48, delay: reduced ? 0 : 0.04 + index * 0.06, ease }}>{last ? <>{words.slice(0, -1).join(' ')}<em>{words[words.length - 1]}</em><Burst className="hero-title-burst" /></> : line}</motion.span></span> })}</h1>
+          <h1 id="hero-heading" className="hero-title" aria-label={headingLines.join(' ')}>{headingLines.map((line, index) => { const words = line.split(' '); const last = index === headingLines.length - 1; return <span className="hero-line" key={index}><motion.span initial={{ y: reduced ? 0 : '110%' }} animate={{ y: 0 }} transition={{ duration: reduced ? 0 : 0.48, delay: reduced ? 0 : 0.04 + index * 0.06, ease }}>{last ? <>{words.slice(0, -1).join(' ')}{words.length > 1 ? ' ' : ''}<em>{words[words.length - 1]}</em><Burst className="hero-title-burst" /></> : line}</motion.span>{index < headingLines.length - 1 ? ' ' : ''}</span> })}</h1>
           <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.45, ease }} className="hero-bottom-copy">
             <p>{intro}</p>
             <div className="hero-actions">
               <a href="#work" className="poet-button poet-button-lime" data-track="hero-view-work">{hero.workCta} <Arrow /></a>
-              {cvUrl && <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-cv" data-track="hero-download-cv">{hero.cvLabel} ↗</a>}
+              {cvUrl && <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-cv" data-track="hero-download-cv">{hero.cvLabel} <span className="hero-cv-type">PDF</span> <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" /></svg></a>}
             </div>
           </motion.div>
         </div>
@@ -78,7 +81,11 @@ export default function Hero() {
           <HeroCollage hero={hero} />
         </motion.div>
       </div>
-      <div className="hero-footnote"><span>{hero.focus}</span><a href="#work">{hero.scrollLabel} <span>↓</span></a></div>
+      <div className="hero-footnote">
+        <nav className="hero-selected" aria-label="Selected case studies"><span>Selected work</span><ul>{featured.map(project => <li key={project.slug}><ProjectLink to={`/work/${project.slug}`} data-track={`hero-project-${project.slug}`} style={{ '--dot': project.accent || '#deed9c' }}>{String(project.title).replace(/<[^>]*>/g, '')}</ProjectLink></li>)}</ul></nav>
+        {hero.focus && <span className="hero-focus">{hero.focus}</span>}
+        <a href="#work">{hero.scrollLabel} <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
   )
 }

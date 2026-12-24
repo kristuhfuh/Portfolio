@@ -84,9 +84,9 @@ function AppRoutes() {
 
   return (
     <div className={`public-portfolio grain min-h-screen bg-cream text-ink transition-colors dark:bg-dark-bg dark:text-dark-ink ${pathname === '/' ? 'is-home' : ''}`}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <CustomCursor />
       <Nav />
-      <a className="skip-link" href="#main-content">Skip to content</a>
       <main id="main-content" tabIndex={-1}>
         <Suspense fallback={<Spin />}>
           <Routes>
