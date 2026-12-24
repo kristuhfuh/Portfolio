@@ -7,6 +7,7 @@ import '@fontsource/geist-sans/latin-300.css'
 import '@fontsource/geist-sans/latin-400.css'
 import '@fontsource/geist-sans/latin-500.css'
 import '@fontsource/geist-sans/latin-600.css'
+import '@fontsource-variable/syne'
 import './index.css'
 
 const root = ReactDOM.createRoot(document.getElementById('root'))

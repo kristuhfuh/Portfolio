@@ -27,7 +27,7 @@ function Section({ title, children, defaultOpen = false, name }) {
     <div id={name ? `section-${name}` : undefined} className="rounded-2xl border border-black/6 bg-white scroll-mt-32">
       <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}
         className="flex w-full items-center justify-between px-6 py-5 text-left">
-        <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 700 }}
+        <h2 style={{ fontFamily: "'Syne Variable', sans-serif", fontWeight: 700 }}
           className="text-lg text-[#141414]">{title}</h2>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
           className={`text-[#141414]/30 transition-transform ${open ? 'rotate-180' : ''}`}>
