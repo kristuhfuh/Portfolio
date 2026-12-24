@@ -1,6 +1,5 @@
 import { projects as staticProjects } from '../data/projects.js'
 import { homepageDefaults } from '../data/homepageContent.js'
-import { pageCopy, previousPageCopy } from '../data/pageCopy.js'
 import { supabase } from './supabase.js'
 import { normalizeContact } from './contact.js'
 
@@ -275,8 +274,8 @@ const defaultPages = {
     headline: 'Christopher Akpoguma',
     expression: 'Design you\ncan feel.',
     roleLabel: 'Product designer.',
-    subtitle: pageCopy.hero.subtitle,
-    focus: 'Figma for the thinking. AI for the making.',
+    subtitle: "I’m a product designer connecting customer experiences with the operational tools behind them - from consumer apps and booking journeys to enterprise systems.",
+    focus: 'Also building with Framer and AI.',
     openTo: 'Full-time · Contract · Select freelance',
     location: 'Lagos, NG', timezoneLabel: 'Working everywhere',
     workCta: 'Explore my work', cvLabel: 'Get my CV', scrollLabel: 'Take a little scroll',
@@ -291,20 +290,20 @@ const defaultPages = {
     bottomImageFocus: { x: 50, y: 50 },
   },
   about: {
-    heading: pageCopy.about.heading,
-    bio: pageCopy.about.bio,
+    heading: 'The Design Poet - with a straight job.',
+    bio: `I am Christopher /kris+tuh+fuh/ - a Product Designer with a hunger for turning simple and complex ideas into engaging experiences.\n\nMy journey was set on the grounds of curiosity and a drive to modernise digital products. Along the way I have contributed my skills to over 15 projects across real estate, fintech, events, fashion, and travel.\n\nBeyond the pixels, I see design as a means of communicating what my mind dreams into what the user requires. I care how a button feels, but I care more about why someone needs the button at all.`,
     photo: '/images/hero-top.jpg',
     photoAlt: 'Christopher Akpoguma',
   },
   contact: {
-    heading: pageCopy.contact.heading,
-    description: pageCopy.contact.description,
+    heading: `Let's build\nsomething worth\nthe pixels.`,
+    description: 'Working from Lagos with teams globally. Responses within 24 hours on weekdays. If you need a quick brief or a long collaboration - either door is open.',
     email: 'akpogumachristopher@gmail.com',
     linkedin: 'https://linkedin.com/in/christopher-akpoguma',
     twitter: 'https://twitter.com/',
     dribbble: 'https://dribbble.com/',
     availabilityLabel: 'Available for work', submitLabel: 'Send Message',
-    namePlaceholder: 'Your name', emailPlaceholder: 'Your email', messagePlaceholder: pageCopy.contact.messagePlaceholder,
+    namePlaceholder: 'Your name', emailPlaceholder: 'Your email', messagePlaceholder: 'Your message',
     sendingLabel: 'Sending...', errorText: 'Your message couldn’t be delivered. Your text is still here - try again, or', emailFallbackLabel: 'email me directly',
     successHeading: 'Got it', successDescription: 'Message received. I reply to every enquiry within 24 hours on weekdays - usually faster.',
     workLinkLabel: 'View my work', anotherMessageLabel: 'Send another message',
@@ -316,15 +315,12 @@ export function getPageContent(page) {
   const defaults = defaultPages[page] || {}
   const saved = lsGet(PAGES_KEY, {})[page] || {}
   const result = { ...defaults, ...saved }
-  for (const [field, oldDefault] of Object.entries(previousPageCopy[page] || {})) {
-    if (result[field] === oldDefault) result[field] = defaults[field]
-  }
   // Earlier templates displayed newer copy than the values stored in the CMS.
   // Normalize only those old defaults so the editor shows what visitors see.
   if (page === 'hero') {
     if (result.headline === 'Christopher\nAkpoguma') result.headline = defaults.headline
     if (result.subtitle === 'I turn complex ideas into intuitive products. A little bold. A little unexpected. Always made for the person on the other side.' || result.subtitle?.startsWith('Product Designer turning complex ideas into interfaces people actually finish using.')) result.subtitle = defaults.subtitle
-    if (result.focus === 'Product design · Framer development' || result.focus === 'Also building with Framer and AI.') result.focus = defaults.focus
+    if (result.focus === 'Product design · Framer development') result.focus = defaults.focus
   }
   return result
 }

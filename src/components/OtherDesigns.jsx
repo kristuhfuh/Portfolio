@@ -14,7 +14,7 @@ function DesignCard({ item, index }) {
 
   const cardContent = (
     <div
-      className="playground-design-frame group relative overflow-hidden bg-ink/5 dark:bg-white/5 cursor-pointer"
+      className="group relative overflow-hidden rounded-2xl bg-ink/5 dark:bg-white/5 cursor-pointer"
       style={{ aspectRatio: '4/3' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -105,7 +105,6 @@ function DesignCard({ item, index }) {
       ) : (
         cardContent
       )}
-      <div className="playground-design-caption"><span>{item.title}</span><span aria-hidden="true">↗</span></div>
     </motion.div>
   )
 }
@@ -116,7 +115,7 @@ export default function OtherDesigns() {
   if (!items || items.length === 0) return null
 
   return (
-    <section className="playground-other border-t border-line py-24 dark:border-dark-line md:py-32">
+    <section className="border-t border-line py-24 dark:border-dark-line md:py-32">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
 
         {/* Header */}
@@ -131,7 +130,7 @@ export default function OtherDesigns() {
         </div>
 
         {/* Grid - 3 cols on desktop, 2 on tablet, 1 on mobile */}
-        <div className="playground-design-list">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
           {items.map((item, i) => (
             <DesignCard key={item.id} item={item} index={i} />
           ))}

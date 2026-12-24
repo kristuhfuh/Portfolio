@@ -1,7 +1,6 @@
 import { useState, useRef } from 'react';
 import { normalizeDriveUrl } from '../lib/cms.js';
 import { supabase } from '../lib/supabase.js';
-import { compressImageFile } from '../lib/image.js';
 
 export default function ImageFocalPoint({ label, imageValue, focusValue, onImageChange, onFocusChange }) {
   const [uploadMethod, setUploadMethod] = useState('url');
@@ -14,12 +13,11 @@ export default function ImageFocalPoint({ label, imageValue, focusValue, onImage
   const focus = focusValue || { x: 50, y: 50 };
 
   const handleFileUpload = async (e) => {
-    const picked = e.target.files?.[0];
-    if (!picked) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
     setUploading(true);
     setUploadError('');
     try {
-      const file = await compressImageFile(picked);
       const ext = file.name.split('.').pop().toLowerCase();
       const base = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       const filename = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${base}.${ext}`;

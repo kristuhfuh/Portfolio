@@ -1,130 +1,88 @@
-import { createRef, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import { useMotionPreference as useReducedMotion } from '../lib/motion.js'
 import { getPageContent, normalizeDriveUrl } from '../lib/cms.js'
 import { getSelectedProjects } from '../lib/projectLibrary.js'
 import { projects as staticProjects } from '../data/projects.js'
 import { lemaProject } from '../data/lema.js'
-import { getProjectCard } from '../data/projectCards.js'
 import { Arrow } from './DesignMarks.jsx'
 import ProjectLink from './ProjectLink.jsx'
-import SmartImage from './SmartImage.jsx'
 
-// The deck pins only where there is room to read a whole panel at once.
-const PIN_QUERY = '(min-width: 900px) and (min-height: 760px)'
-function useCanPin() {
-  return useSyncExternalStore(
-    listener => { const media = window.matchMedia(PIN_QUERY); media.addEventListener('change', listener); return () => media.removeEventListener('change', listener) },
-    () => window.matchMedia(PIN_QUERY).matches,
-    () => false,
-  )
-}
+const majorProjects = new Set(['landmark-citizen-app', 'lema'])
 
-const FACTS = [['problem', 'The problem'], ['role', 'My part'], ['outcome', 'Where it landed']]
-
-export function StackPanel({ project, index, total, projectCta, motionStyle, as: Tag = 'li' }) {
-  const videoRef = useRef(null)
+function Project({ project, layoutIndex, featured, projectCta }) {
+  const [active, setActive] = useState(false)
   const [playing, setPlaying] = useState(false)
-  const m = motionStyle || {}
+  const videoRef = useRef(null)
+  const reduced = useReducedMotion()
   const fallback = (project.slug === lemaProject.slug ? lemaProject : staticProjects.find(p => p.slug === project.slug))?.cover
   const cover = project.cover || fallback
-  const card = getProjectCard(project)
-  const href = `/work/${project.slug}`
 
-  function play() { if (motionStyle) videoRef.current?.play().catch(() => {}) }
-  function pause() { videoRef.current?.pause(); setPlaying(false) }
+  function play() {
+    setActive(true)
+    if (!reduced) videoRef.current?.play().catch(() => {})
+  }
+  function pause() {
+    setActive(false)
+    setPlaying(false)
+    videoRef.current?.pause()
+  }
 
   return (
-    <Tag className="stack-item" style={{ '--i': index, '--project-accent': project.accent || '#6535C5' }}>
-      <motion.article className="stack-panel" aria-labelledby={`project-${project.slug}-title`} style={m.panel}>
-        <ProjectLink to={href} className="project-link stack-cover" tabIndex={-1} aria-hidden="true" data-track={`project-${project.slug}`} onMouseEnter={play} onMouseLeave={pause}>
-          <motion.div className="stack-cover-frame" style={m.frame}>
-            <motion.div className="stack-cover-media" style={m.media}>
-              <span className="stack-loading-title" aria-hidden="true">{project.title}</span>
-              {cover
-                ? <SmartImage src={cover} fallback={fallback} alt="" sizes="(min-width: 900px) 58vw, 100vw" priority={index === 0} style={{ viewTransitionName: `project-${project.slug}` }} />
-                : <span className="project-placeholder">{project.title}</span>}
-              {project.hoverVideo && <video ref={videoRef} src={normalizeDriveUrl(project.hoverVideo)} muted loop playsInline preload="none" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setPlaying(false)} className={playing ? 'is-playing' : ''} />}
-            </motion.div>
-          </motion.div>
-        </ProjectLink>
-
-        <div className="stack-copy">
-          <motion.div className="stack-head" style={m.head}>
-            <p className="stack-meta">
-              <span className="stack-count" aria-label={`Project ${index + 1} of ${total}`}>{String(index + 1).padStart(2, '0')}<span aria-hidden="true"> / {String(total).padStart(2, '0')}</span></span>
-              {/\d/.test(project.year || "") && <span>{project.year}</span>}
-              {project.status && <span className="project-status">{project.status}</span>}
-            </p>
-            <h3 id={`project-${project.slug}-title`}><ProjectLink to={href} className="stack-title-link">{project.title}</ProjectLink></h3>
-            {project.tagline && <p className="stack-tagline">{project.tagline}</p>}
-          </motion.div>
-
-          <motion.dl className="stack-facts" style={m.facts}>
-            {FACTS.filter(([key]) => card[key]).map(([key, label]) => (
-              <div key={key}><dt>{label}</dt><dd>{card[key]}</dd></div>
-            ))}
-          </motion.dl>
-
-          <ProjectLink to={href} className="stack-cta" aria-label={`${projectCta}: ${project.title}`}>
-            <span className="project-open-default">{projectCta}</span><span className="project-open-pending" role="status">Opening project...</span><Arrow />
-          </ProjectLink>
+    <motion.article
+      tabIndex={-1}
+      className={`poet-project poet-project-${layoutIndex}${featured ? ' poet-project-featured' : ''}`}
+      initial={reduced ? false : 'hidden'}
+      whileInView="visible"
+      whileHover={reduced ? undefined : 'hover'}
+      whileTap={reduced ? undefined : 'press'}
+      variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] } } }}
+      viewport={{ once: true, margin: '-5%' }}
+    >
+      <ProjectLink to={`/work/${project.slug}`} className={`project-link ${active ? 'is-active' : ''}`} data-track={`project-${project.slug}`} onMouseEnter={play} onMouseLeave={pause} onFocus={play} onBlur={pause}>
+        <motion.div className="project-image" style={{ '--project-accent': project.accent || '#6D28D9' }}
+          variants={{
+            hidden: { y: 0, rotate: 0, scaleX: 1, scaleY: 1 },
+            visible: { y: 0, rotate: 0, scaleX: 1, scaleY: 1 },
+            hover: { y: -4, rotate: -0.35, scaleX: 1, scaleY: 1 },
+            press: { y: 1, rotate: 0.2, scaleX: 1.012, scaleY: 0.975 },
+          }} transition={{ type: 'spring', stiffness: 520, damping: 32, mass: 0.65 }}>
+          {cover ? <img src={normalizeDriveUrl(cover)} alt={`${project.title} - project preview`} loading="lazy" style={{ viewTransitionName: `project-${project.slug}` }} onError={e => { if (fallback && e.currentTarget.src !== new URL(fallback, window.location.href).href) e.currentTarget.src = fallback }} /> : <span className="project-placeholder">{project.title}</span>}
+          {project.hoverVideo && <video ref={videoRef} src={normalizeDriveUrl(project.hoverVideo)} muted loop playsInline preload="none" aria-hidden="true" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setPlaying(false)} className={active && playing ? 'is-playing' : ''} />}
+          <span className="project-index">{project.number} / {project.year}</span>
+          <span className="project-open"><span className="project-open-default">{projectCta}</span><span className="project-open-pending" role="status">Opening project...</span><Arrow /></span>
+        </motion.div>
+        <div className="project-caption">
+          <div>
+            <div className="project-meta"><p className="project-tags">{(project.tags || []).slice(0, 2).join(' / ')}</p>{featured && project.status && <span className="project-status">{project.status}</span>}</div>
+            <h3>{project.title}</h3>
+            <p className="project-tagline">{project.tagline}</p>
+          </div>
+          <span className="project-arrow"><motion.span className="project-arrow-motion"
+            variants={{
+              hidden: { x: 0, y: 0, rotate: 0, scale: 1 }, visible: { x: 0, y: 0, rotate: 0, scale: 1 },
+              hover: { x: [0, -3, 3], y: [0, 2, -3], rotate: [0, -8, 0], scale: 1, transition: { duration: 0.24, times: [0, 0.3, 1], ease: [0.22, 1, 0.36, 1] } },
+              press: { x: 5, y: -5, scale: 0.9 },
+            }} transition={{ type: 'spring', stiffness: 520, damping: 32 }}><Arrow /></motion.span></span>
         </div>
-        {m.shade && <motion.span className="stack-shade" style={{ opacity: m.shade }} aria-hidden="true" />}
-      </motion.article>
-    </Tag>
+      </ProjectLink>
+    </motion.article>
   )
-}
-
-// Scroll progress is read from static markers that mirror each panel's slot,
-// because sticky elements report shifting positions while they are pinned.
-function PinnedPanel({ markerRef, isLast, ...props }) {
-  const { scrollYProgress: arrive } = useScroll({ target: markerRef, offset: ['start end', 'start start'] })
-  const { scrollYProgress: leave } = useScroll({ target: markerRef, offset: ['start start', 'end start'] })
-  const frame = useTransform(arrive, [0.2, 1], ['inset(15% 17% 15% 17% round 32px)', 'inset(0% 0% 0% 0% round 12px)'])
-  const media = useTransform(arrive, [0.2, 1], [1.24, 1])
-  const head = useTransform(arrive, [0.3, 1], [64, 0])
-  const facts = useTransform(arrive, [0.45, 1], [96, 0])
-  const scale = useTransform(leave, [0, 1], [1, 0.92])
-  const shade = useTransform(leave, [0, 1], [0, 0.55])
-  const motionStyle = {
-    panel: isLast ? undefined : { scale },
-    frame: { clipPath: frame },
-    media: { scale: media },
-    head: { y: head },
-    facts: { y: facts },
-    shade: isLast ? undefined : shade,
-  }
-  return <StackPanel {...props} motionStyle={motionStyle} />
 }
 
 export default function Work() {
   const projects = getSelectedProjects()
-  const journey = false
-  const firstIndex = 0
-  const featured = projects.slice(firstIndex, 3)
-  const supporting = projects.slice(3)
   const content = getPageContent('work')
-  const reduced = useReducedMotion()
-  const canPin = useCanPin()
-  const animate = canPin && !reduced
-  const markerRefs = useMemo(() => featured.map(() => createRef()), [featured.length])
+  let supportingIndex = 0
 
   return (
-    <section id={journey ? 'work-continued' : 'work'} className="poet-work" aria-labelledby="work-heading">
-      {!journey && <div className="work-header"><div><h2 id="work-heading">{content.heading}<br /><span>{content.headingAccent}</span></h2></div><p><span style={{ whiteSpace: 'pre-line' }}>{content.description}</span><br /><span>({String(projects.length).padStart(2, '0')} {content.countLabel})</span></p></div>}
-      <div className="project-stack-wrap">
-        {animate && <div className="stack-markers" aria-hidden="true">{featured.map((project, index) => <span key={project.slug} ref={markerRefs[index]} style={{ '--i': index }} />)}</div>}
-        <ol className={`project-stack${animate ? ' is-pinned' : ''}`} style={{ '--count': featured.length }}>
-          {featured.map((project, index) => {
-            const props = { project, index: index + firstIndex, total: projects.length, projectCta: content.projectCta }
-            return animate
-              ? <PinnedPanel key={project.slug} {...props} markerRef={markerRefs[index]} isLast={index === featured.length - 1} />
-              : <StackPanel key={project.slug} {...props} />
-          })}
-        </ol>
-      </div>
-      {supporting.length > 0 && <ol className="playground-project-index" start={4}>{supporting.map((project, index) => <li key={project.slug}><ProjectLink to={`/work/${project.slug}`} data-track={`project-${project.slug}`}><span className="project-index-number">{String(index + 4).padStart(2, '0')}</span><div><h3>{project.title}</h3><p>{project.tagline}</p></div><SmartImage src={project.cover} alt="" sizes="140px" /><Arrow /></ProjectLink></li>)}</ol>}
+    <section id="work" className="poet-work" aria-labelledby="work-heading">
+      <div className="work-header"><div><h2 id="work-heading">{content.heading}<br /><span>{content.headingAccent}</span></h2></div><p><span style={{ whiteSpace: 'pre-line' }}>{content.description}</span><br /><span>({String(projects.length).padStart(2, '0')} {content.countLabel})</span></p></div>
+      <div className="poet-projects">{projects.map(project => {
+        const featured = majorProjects.has(project.slug)
+        const layoutIndex = featured ? 0 : (supportingIndex++ + 1) % 3
+        return <Project project={project} key={project.slug} layoutIndex={layoutIndex} featured={featured} projectCta={content.projectCta} />
+      })}</div>
     </section>
   )
 }

@@ -10,7 +10,6 @@ import { getCaseStudyNotes, hasDraftText } from '../data/caseStudyNotes.js'
 import { formatCaseStudyText } from '../lib/caseStudyText.js'
 import { lemaProject } from '../data/lema.js'
 import CaseStudyComparisons from '../components/CaseStudyComparisons.jsx'
-import LemaWorkflowComparison from '../components/LemaWorkflowComparison.jsx'
 import CaseStudyHero from '../components/CaseStudyHero.jsx'
 import CaseStudyChapters from '../components/CaseStudyChapters.jsx'
 import CaseStudyNavigation from '../components/CaseStudyNavigation.jsx'
@@ -326,8 +325,7 @@ export default function CaseStudy() {
   const notes = getCaseStudyNotes(project)
   const decisions = project.decisions?.length ? project.decisions : notes.decisions
   const chapters = getCaseStudyChapters(project)
-  const hasLemaComparison = slug === 'lema' && project.comparisons?.some(item => ['Row actions', 'Appraisal publishing blockers'].includes(item.label))
-  const navigationSections = [{ id: 'snapshot', label: 'The short version' }, ...(hasLemaComparison ? [{ id: 'lema-changes', label: 'Before / after' }] : []), { id: 'problem', label: 'The problem' }, ...((chapters.length || project.approach?.length) ? [{ id: 'process', label: 'Design story' }] : []), ...(decisions?.length ? [{ id: 'decisions', label: 'Key decisions' }] : []), { id: 'results', label: 'Results & lessons' }]
+  const navigationSections = [{ id: 'snapshot', label: 'The short version' }, { id: 'problem', label: 'The problem' }, ...((chapters.length || project.approach?.length) ? [{ id: 'process', label: 'Design story' }] : []), ...(decisions?.length ? [{ id: 'decisions', label: 'Key decisions' }] : []), { id: 'results', label: 'Results & lessons' }]
   const wordCount = [project.overview, project.challenge, project.outcome, project.reflection, ...(project.approach || []), ...(project.chapters || []).map(c => c.body)].join(' ').replace(/<[^>]*>/g, '').split(/\s+/).length
   const readingTime = Math.max(1, Math.ceil(wordCount / 200))
   const next = getNextProject(slug)
@@ -338,7 +336,6 @@ export default function CaseStudy() {
       <CaseStudyHero project={project} readingTime={readingTime} />
       <CaseStudyNavigation slug={slug} sections={navigationSections} />
       <CaseStudyOverview project={project} />
-      {slug === 'lema' && <LemaWorkflowComparison items={project.comparisons} />}
 
       {/* ─── The story: overview ─── */}
       <StoryBlock label="Context and collaboration" heading="The brief. My part in it." accent={accent}>
@@ -405,7 +402,7 @@ export default function CaseStudy() {
         </StoryBlock>
       )}
 
-      <CaseStudyComparisons items={slug === 'lema' ? project.comparisons?.filter(item => !['Row actions', 'Appraisal publishing blockers'].includes(item.label)) : project.comparisons} />
+      <CaseStudyComparisons items={project.comparisons} />
 
       {/* ─── Deliverables list (legacy projects only) ─── */}
       <Deliverables items={project.deliverables} accent={accent} />

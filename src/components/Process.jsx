@@ -1,12 +1,57 @@
+import { motion } from 'framer-motion'
 import { getPageContent } from '../lib/cms.js'
 
 export default function Process() {
   const content = getPageContent('process')
-  return <section className="poet-process playground-process" aria-labelledby="process-heading">
-    <div className="playground-process-heading"><h2 id="process-heading">{content.heading}</h2><span aria-hidden="true">↘</span></div>
-    <div className="playground-process-list">{(content.steps || []).map((step, index) => <details name="design-process" key={`${step.title}-${index}`} open={index === 0}>
-      <summary><span>{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><span className="process-open" aria-hidden="true">+</span></summary>
-      <div className="playground-process-answer"><p>{step.description}</p></div>
-    </details>)}</div>
-  </section>
+  const steps = content.steps || []
+  return (
+    <section className="poet-process py-24 md:py-32">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+        {/* Header */}
+        <div className="mb-16 md:mb-20">
+          <motion.h2
+            initial={false}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.28, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="display-lg text-[clamp(2.5rem,6vw,5rem)] text-ink dark:text-dark-ink"
+          >
+            {content.heading}
+          </motion.h2>
+        </div>
+
+        {/* Steps */}
+        <div className="grid gap-12 md:grid-cols-3 md:gap-10">
+          {steps.map((step, i) => (
+            <motion.div
+              key={`${step.title}-${i}`}
+              initial={false}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-5%' }}
+              transition={{ duration: 0.28, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="process-step relative"
+            >
+              {/* Number */}
+              <motion.div
+                initial={false}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.28, delay: i * 0.1 + 0.1 }}
+                className="process-number"
+              >
+                {String(i + 1).padStart(2, '0')}
+              </motion.div>
+
+              <h3 className="display-lg text-[clamp(1.6rem,2.5vw,2.2rem)] text-ink dark:text-dark-ink">
+                {step.title}
+              </h3>
+              <p className="mt-3 text-muted dark:text-dark-muted leading-relaxed">
+                {step.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }

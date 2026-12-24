@@ -1,25 +1,8 @@
 import { experience, tools, recognition } from './experience.js'
-import { pageCopy } from './pageCopy.js'
 
 // The visible copy lives here so a fresh installation and an existing CMS
 // installation render the same homepage before an editor changes anything.
 export const homepageDefaults = {
-  workspace: {
-    introNav: 'Start here', processNav: 'How I make', layersLabel: 'Project frames', railNote: 'A work in progress. Always.',
-    previewNote: 'A little of what I do ↗', workHeading: 'Selected work.', framesLabel: 'Frames', indexLabel: 'Index',
-    projectSummary: 'Problem, contribution & outcome', emptyWork: 'New work is taking shape. Come back soon.',
-    makingHeading: 'From a frame.\nTo a feeling.\nTo a real thing.',
-    makingDescription: 'Figma is where I think visually. Claude and ChatGPT/Codex help me move from a design to something I can click, test and build. The decisions are still mine.',
-    lemaProof: 'See this way of working in practice',
-    workflowImage: '/images/lema/workflow.svg', workflowImageAlt: 'Illustration of the redesigned LEMA leave request and appraisal workflows',
-    workflowCaption: 'Workflow illustration based on the LEMA redesign. In development and testing.',
-    privateMessageNote: 'Your message goes directly to me.', messageLabel: 'What are we making?',
-    stages: [
-      { tool: 'Figma', title: 'Work out what should happen.', description: 'I shape the flows, interface and component system in Figma. It is where I explore the possibilities, resolve the details and give the idea a clear visual language.', note: 'Flows → frames → components → prototype' },
-      { tool: 'Claude', title: 'Get the idea off the canvas.', description: 'I use Claude as a partner for prototyping and building. A working interface lets me explore how a design behaves beyond the happy path, then bring what I learn back into the design.', note: 'Design direction by me. AI as a building partner.' },
-      { tool: 'ChatGPT / Codex', title: 'Build, try it, refine it.', description: 'I also use ChatGPT and Codex to prototype and build websites and web apps. LEMA is a concrete example: I redesigned the admin experience, then built my redesign with AI. It is in development and testing.', note: 'A working build is a chance to test the decisions.' },
-    ],
-  },
   site: {
     brand: 'christopher',
     workNav: 'Work', personNav: 'The person', experienceNav: 'Experience', contactNav: 'Say hello',
@@ -56,7 +39,7 @@ export const homepageDefaults = {
     fallbackCaption: 'A moment in the collection',
   },
   aboutExtras: {
-    making: pageCopy.aboutExtras.making,
+    making: "My practice also goes from design into making. I use AI to prototype ideas and build websites and web apps - including while redesigning LEMA, Landmark's Enterprise Management System.",
     kitLabel: 'The kit', tools, recordLabel: 'Track record', recognition,
   },
 }

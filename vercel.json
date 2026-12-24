@@ -1,16 +1,6 @@
 {
-  "images": {
-    "sizes": [640, 960, 1280, 1920],
-    "formats": ["image/avif", "image/webp"],
-    "qualities": [75],
-    "minimumCacheTTL": 2678400,
-    "remotePatterns": [
-      { "protocol": "https", "hostname": "zwqtnogwthrporhihast.supabase.co", "pathname": "^/storage/v1/object/public/.*$" }
-    ],
-    "localPatterns": [{ "pathname": "^/images/.*$" }]
-  },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/:path*" },
-    { "source": "/((?!_vercel/).*)", "destination": "/" }
+    { "source": "/(.*)", "destination": "/" }
   ]
 }

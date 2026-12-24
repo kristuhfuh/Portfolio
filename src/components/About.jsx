@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useMotionPreference as useReducedMotion } from '../lib/motion.js'
 import { getPageContent } from '../lib/cms.js'
@@ -16,8 +16,6 @@ function richHtml(content = '') {
 
 export default function About() {
   const reduced = useReducedMotion()
-  const [alternate, setAlternate] = useState(false)
-  const hero = getPageContent('hero')
   const sectionRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -59,18 +57,17 @@ export default function About() {
               className="poet-about-photo overflow-hidden"
             >
               <motion.img
+                style={reduced ? undefined : { scale: photoScale }}
                 initial={false}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                src={alternate ? hero.bottomImage || photo : photo}
+                src={photo}
                 alt={content.photoAlt}
                 loading="lazy"
                 className="h-auto max-h-[580px] w-full object-cover object-top"
-                style={reduced ? { objectPosition: `${(alternate ? hero.bottomImageFocus : hero.topImageFocus)?.x ?? 50}% ${(alternate ? hero.bottomImageFocus : hero.topImageFocus)?.y ?? 35}%` } : { scale: photoScale, objectPosition: `${(alternate ? hero.bottomImageFocus : hero.topImageFocus)?.x ?? 50}% ${(alternate ? hero.bottomImageFocus : hero.topImageFocus)?.y ?? 35}%` }}
               />
             </motion.div>
-            <button className="playground-portrait-toggle" type="button" onClick={() => setAlternate(value => !value)} aria-pressed={alternate} aria-label={hero.portraitButtonLabel}>{alternate ? hero.portraitAlternate : hero.portraitDefault}<span aria-hidden="true">↻</span></button>
           </div>
 
           {/* Right: bio + tools + recognition */}

@@ -169,7 +169,7 @@ export default function AdminContacts() {
                   <div className="flex items-start gap-3">
                     <Avatar name={selected.name} />
                     <div>
-                      <h2 style={{ fontFamily: "'Syne Variable', sans-serif", fontWeight: 700 }}
+                      <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 700 }}
                         className="text-xl text-[#141414]">{selected.name}</h2>
                       <a href={`mailto:${selected.email}`}
                         className="text-sm text-[#6D28D9] hover:underline">{selected.email}</a>

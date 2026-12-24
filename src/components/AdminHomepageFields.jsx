@@ -4,14 +4,6 @@ const inputClass = 'w-full rounded-xl border border-black/10 bg-white px-4 py-3 
 const textClass = `${inputClass} min-h-[110px] resize-y`
 
 export const homepageSections = [
-  { key: 'workspace', title: 'Workspace & AI workflow', fields: [
-    ['introNav', 'Introduction navigation label'], ['processNav', 'Workflow navigation label'], ['layersLabel', 'Project frame navigation heading'], ['railNote', 'Workspace footer note'],
-    ['previewNote', 'Opening project annotation'], ['workHeading', 'Work heading'], ['framesLabel', 'Frames view label'], ['indexLabel', 'Index view label'],
-    ['projectSummary', 'Project summary disclosure label'], ['emptyWork', 'Empty work message'],
-    ['makingHeading', 'AI workflow heading (one line per row)', true], ['makingDescription', 'AI workflow introduction', true], ['lemaProof', 'LEMA case study link introduction'],
-    ['workflowImage', 'Workflow illustration URL'], ['workflowImageAlt', 'Workflow illustration alternative text'], ['workflowCaption', 'Workflow illustration caption', true],
-    ['privateMessageNote', 'Contact privacy note'], ['messageLabel', 'Message field label'],
-  ], lists: [{ key: 'stages', label: 'Workflow tools', itemLabel: 'Tool', fields: [['tool', 'Tool name'], ['title', 'Stage heading'], ['description', 'Description', true], ['note', 'Annotation']] }] },
   { key: 'site', title: 'Navigation & footer', fields: [
     ['brand', 'Logo text'], ['workNav', 'Work menu label'], ['personNav', 'About menu label'], ['experienceNav', 'Experience menu label'], ['contactNav', 'Contact menu label'],
     ['backNav', 'Back link'], ['talkLabel', 'Email action'],
