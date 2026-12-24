@@ -4,7 +4,7 @@ export const lemaProject = {
   slug: 'lema',
   number: '02',
   title: 'LEMA /admin',
-  tagline: 'Redesigning - and building - the everyday tools behind Landmark Africa.',
+  tagline: 'Making Landmark Africa’s everyday work easier to navigate. Redesigned, then built with AI.',
   tags: ['Enterprise UX', 'AI-assisted building', 'Workflow design', 'Web App'],
   client: 'Landmark Africa',
   year: 'In development',
@@ -58,6 +58,7 @@ Employee detail pages now lead with a profile strip: name, role, department, and
 The directory uses exception dots and a quick-filter legend with live counts. I also rewrote framework language: “Direct Permissions” became “Extra access”; “Last Login” became “Last sign-in”; “Add New Staff” became “Add staff.”`,
       image: '/images/lema/hierarchy.svg',
       caption: 'Structure diagram: from a flat metadata list to a profile-led employee page.',
+      takeaway: 'Containment and contextual actions changed the scan. The next test is whether people can discover hidden actions and full values without friction.',
     },
     {
       number: '02', title: 'Redesign the workflow behind the screen.',
@@ -70,6 +71,7 @@ Manager appraisals now route to EXCO and HR in parallel, removing the HR relay f
 IT support reporting became four numbered sections with urgency choices and a searchable employee picker for raising an issue on someone else's behalf.`,
       image: '/images/lema/workflow.svg',
       caption: 'Workflow diagram: the appraisal routing change and the hand-over step introduced for leave requests.',
+      takeaway: 'A workflow improvement should make the next responsibility clear. Hand-over notes establish continuity; issue grouping points HR toward a fix.',
     },
     {
       number: '03', title: 'Put shift decisions with the people who know the work.',
@@ -82,6 +84,7 @@ IT support reporting became four numbered sections with urgency choices and a se
 HR and Super Admin can view the broader staff list with search, department filters, and a rotating-staff toggle. The manager makes the operational scheduling decision, while the employee can see where it came from.`,
       image: '/images/lema/shifts.svg',
       caption: 'Role and responsibility diagram for the three shift-management surfaces.',
+      takeaway: 'The data model already supported rotating shifts. Separate surfaces gave HR, managers, and employees a practical way to use it.',
     },
     {
       number: '04', title: 'Build the paths that keep the experience dependable.',
@@ -94,6 +97,7 @@ Critical forms - leave requests, IT support, and point logs - have native CSRF-p
 I also standardized pagination and corrected sticky detail rails so they clear the topbar. These are part of the same design responsibility: make the interaction work beyond the ideal path.`,
       image: '/images/lema/reliability.svg',
       caption: 'Implementation diagram: interactive form submission with a native POST fallback and visible progress feedback.',
+      takeaway: 'Building with AI made failure paths part of my design work. A form still needs a usable way to submit when its interactive layer fails.',
     },
   ],
   decisions: [

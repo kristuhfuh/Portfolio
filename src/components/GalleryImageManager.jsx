@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { normalizeDriveUrl } from '../lib/cms.js';
 import { supabase } from '../lib/supabase.js';
+import { compressImageFile } from '../lib/image.js';
 
 function convertDrive(raw) {
   return normalizeDriveUrl(raw);
@@ -51,7 +52,8 @@ export default function GalleryImageManager({ images = [], onChange }) {
     setUploading(true);
     setUploadError('');
     try {
-      const items = await Promise.all(valid.map(async (f, i) => {
+      const items = await Promise.all(valid.map(async (picked, i) => {
+        const f = picked.type.startsWith('image/') ? await compressImageFile(picked) : picked;
         const ext = f.name.split('.').pop().toLowerCase();
         const base = f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
         const filename = `${Date.now()}-${i}-${Math.random().toString(36).slice(2, 7)}-${base}.${ext}`;

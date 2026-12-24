@@ -253,6 +253,13 @@ export function AdminProjectEdit() {
               <RichTextField value={project.tagline} onChange={v => update('tagline', v)} placeholder="Short project description…" singleLine />
             </Field>
 
+            <div className="space-y-3 rounded-xl border border-line p-4">
+              <p className="text-sm text-muted">Homepage card. One sentence each. Leave blank to use the reviewed summary.</p>
+              <Field label="Card - The problem"><textarea className={inputCls} rows={2} value={project.cardProblem || ''} onChange={e => update('cardProblem', e.target.value)} placeholder="What was broken, in the user's terms." /></Field>
+              <Field label="Card - My part"><textarea className={inputCls} rows={2} value={project.cardRole || ''} onChange={e => update('cardRole', e.target.value)} placeholder="What you owned." /></Field>
+              <Field label="Card - Where it landed"><textarea className={inputCls} rows={2} value={project.cardOutcome || ''} onChange={e => update('cardOutcome', e.target.value)} placeholder="Status and what the work covers. Only claim what is true." /></Field>
+            </div>
+
             <div className="grid gap-6 md:grid-cols-3">
               <Field label="Number"><input className={inputCls} value={project.number} onChange={e => update('number', e.target.value)} placeholder="01" /></Field>
               <Field label="Year"><input className={inputCls} value={project.year} onChange={e => update('year', e.target.value)} /></Field>

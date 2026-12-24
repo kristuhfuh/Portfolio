@@ -1,10 +1,12 @@
 import { useState, useRef } from 'react'
 import { supabase } from '../lib/supabase.js'
 import { normalizeDriveUrl } from '../lib/cms.js'
+import { compressImageFile } from '../lib/image.js'
 
 const inputCls = 'w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-[#141414] outline-none transition-colors placeholder:text-[#141414]/30 focus:border-[#6D28D9]/50 focus:ring-2 focus:ring-[#6D28D9]/8'
 
-async function uploadToSupabase(file) {
+async function uploadToSupabase(original) {
+  const file = await compressImageFile(original)
   const ext = file.name.split('.').pop().toLowerCase()
   const base = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
   const filename = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${base}.${ext}`

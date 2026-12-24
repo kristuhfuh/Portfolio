@@ -52,6 +52,8 @@ export const experience = [
 
 export const tools = [
   'Figma',
+  'Claude',
+  'ChatGPT / Codex',
   'Framer',
   'Protopie',
   'Webflow',

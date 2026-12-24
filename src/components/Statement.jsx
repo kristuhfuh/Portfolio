@@ -5,7 +5,7 @@ import { Burst } from './DesignMarks.jsx'
 import { getPageContent } from '../lib/cms.js'
 
 function Word({ children, index, total, progress, reduced }) {
-  const opacity = useTransform(progress, [index / total, (index + 1) / total], [0.24, 1])
+  const opacity = useTransform(progress, [index / total, (index + 1) / total], [0.8, 1])
   return <motion.span style={reduced ? undefined : { opacity }}>{children}{' '}</motion.span>
 }
 

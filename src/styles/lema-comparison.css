@@ -1,0 +1,52 @@
+.lema-workflow-comparison { max-width: 1520px; margin: auto; padding: 80px clamp(24px, 4vw, 64px); border-top: 1px solid var(--poet-line); }
+.lema-comparison-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: end; margin-bottom: 38px; }
+.lema-comparison-intro h2 { font: 600 clamp(38px, 5vw, 70px)/1.05 'Syne Variable', sans-serif; letter-spacing: -.045em; }
+.lema-comparison-intro h2 em { color: var(--poet-purple); font-style: normal; }
+.lema-comparison-intro > p { max-width: 390px; font-size: 15px; line-height: 1.8; color: var(--poet-muted); }
+.lema-comparison-controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+.lema-comparison-controls > button { min-height: 48px; padding: 12px 18px; display: flex; align-items: center; gap: 25px; border: 1px solid var(--poet-line); font-size: 13px; border-radius: 4px; transition: background .16s, color .16s; }
+.lema-comparison-controls > button[aria-pressed='true'] { background: #6535c5; color: #f5f1e9; border-color: #6535c5; }
+.lema-comparison-controls > button:hover { border-color: var(--poet-purple); }
+.lema-comparison-problem { max-width: 800px; font-size: 16px; line-height: 1.8; margin-bottom: 26px; min-height: 58px; }
+.lema-comparison-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; color: #291c35; }
+.lema-comparison-pair > figure { min-width: 0; border: 1px solid #291c3530; padding: clamp(16px, 2vw, 28px); border-radius: 5px; background: #eae5e0; }
+.lema-comparison-pair > .lema-comparison-after { background: #e8def4; border-color: #6535c540; }
+.lema-comparison-pair figcaption { display: flex; flex-direction: column; gap: 7px; margin-bottom: 25px; }
+.lema-comparison-pair figcaption > span { font-size: 12px; color: #62516d; }
+.lema-comparison-pair figcaption > strong { font: 600 clamp(23px, 2.6vw, 37px)/1.1 'Syne Variable', sans-serif; letter-spacing: -.035em; }
+.lema-demo-table, .lema-demo-blockers { background: #faf8f4; border: 1px solid #291c3520; border-radius: 4px; font-size: 11px; }
+.lema-demo-table-head { display: flex; justify-content: space-between; padding: 13px 12px; border-bottom: 1px solid #291c3520; color: #62516d; font-size: 10px; }
+.lema-demo-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 9px; min-height: 65px; padding: 10px 12px; border-bottom: 1px solid #291c3515; }
+.lema-demo-person { display: flex; gap: 8px; align-items: center; }
+.lema-demo-person > span:first-child { display: block; width: 22px; height: 22px; background: #d5c2ef; border-radius: 50%; }
+.lema-demo-actions { display: flex; gap: 3px; font-size: 9px; flex-wrap: wrap; }
+.lema-demo-actions > span { padding: 4px 5px; border-radius: 3px; background: #e4c998; }
+.lema-demo-actions > span:nth-child(2) { background: #b5cce8; }
+.lema-demo-actions > span:nth-child(n+3) { background: #e4dfd8; }
+.lema-demo-menu { position: relative; margin-left: auto; }
+.lema-demo-menu > summary { display: grid; place-items: center; min-width: 44px; min-height: 44px; font-size: 23px; cursor: pointer; list-style: none; background: #eee6f7; border-radius: 4px; }
+.lema-demo-menu > summary::-webkit-details-marker { display: none; }
+.lema-demo-menu > ul { position: absolute; z-index: 4; top: 45px; right: 0; min-width: 130px; padding: 8px; list-style: none; background: #faf8f4; border: 1px solid #291c3530; border-radius: 4px; box-shadow: 0 8px 20px #291c3515; }
+.lema-demo-menu li { padding: 5px 8px; }
+.lema-demo-blockers > div:not(:first-child) { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #291c3510; }
+.lema-demo-blockers > p { padding: 12px; color: #62516d; }
+.lema-demo-groups { display: grid; gap: 15px; }
+.lema-demo-group { display: flex; gap: 12px; padding: 18px 15px; background: #faf2d7; border: 1px solid #c99a3c70; border-radius: 4px; }
+.lema-demo-group > span { flex-shrink: 0; width: 22px; height: 22px; border: 1px solid #916822; border-radius: 50%; text-align: center; font-size: 13px; }
+.lema-demo-group strong { font-size: 12px; }
+.lema-demo-group p { font-size: 11px; margin: 7px 0 12px; }
+.lema-demo-group div > span { font-size: 11px; color: #684512; }
+.lema-comparison-source { max-width: 95ch; font-size: 12px; line-height: 1.75; color: var(--poet-muted); margin: 18px 0 30px; }
+.lema-comparison-reason { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-top: 28px; border-top: 1px solid var(--poet-line); }
+.lema-comparison-reason dt { font-size: 12px; color: var(--poet-muted); margin-bottom: 10px; }
+.lema-comparison-reason dd { font-size: 15px; line-height: 1.85; }
+.lema-comparison-status { font-size: 12px; line-height: 1.8; color: var(--poet-muted); margin-top: 26px; max-width: 90ch; }
+html.dark .lema-comparison-intro h2 em { color: #c7a5fa; }
+@media (max-width: 700px) {
+  .lema-workflow-comparison { padding: 52px 24px; }
+  .lema-comparison-intro, .lema-comparison-pair, .lema-comparison-reason { grid-template-columns: 1fr; }
+  .lema-comparison-intro { gap: 20px; margin-bottom: 25px; }
+  .lema-comparison-controls { gap: 8px; }
+  .lema-comparison-controls > button { flex: 1 1 160px; justify-content: space-between; font-size: 12px; gap: 10px; padding: 10px 13px; }
+  .lema-comparison-problem { min-height: 0; font-size: 15px; }
+}

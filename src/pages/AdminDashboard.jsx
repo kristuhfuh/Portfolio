@@ -24,7 +24,7 @@ function StatCard({ value, label, sub, accent, index }) {
       className="rounded-2xl border border-black/6 bg-white p-6"
     >
       <div className="flex items-start justify-between">
-        <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800 }}
+        <span style={{ fontFamily: "'Syne Variable', sans-serif", fontWeight: 800 }}
           className={`text-5xl leading-none ${accent}`}>{value}</span>
         {sub !== undefined && (
           <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${sub > 0 ? 'bg-[#6D28D9]/10 text-[#6D28D9]' : 'bg-black/8 text-[#141414]/55'}`}
@@ -102,7 +102,7 @@ function AnalyticsPanel({ data }) {
           { value: viewsToday, label: 'Today' },
         ].map(({ value, label: l }) => (
           <div key={l} className="rounded-2xl border border-black/6 bg-white p-4 text-center">
-            <span style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800 }}
+            <span style={{ fontFamily: "'Syne Variable', sans-serif", fontWeight: 800 }}
               className="block text-3xl leading-none text-[#141414]">{value}</span>
             <p className="mt-1.5 text-[11px] text-[#141414]/50">{l}</p>
           </div>
@@ -184,7 +184,7 @@ export default function AdminDashboard() {
         <p className="text-sm text-[#141414]/55" style={mono}>
           {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()}
         </p>
-        <h2 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 800 }}
+        <h2 style={{ fontFamily: "'Syne Variable', sans-serif", fontWeight: 800 }}
           className="mt-1 text-4xl leading-tight text-[#141414]">
           {greeting()}, Christopher.
         </h2>
@@ -216,7 +216,7 @@ export default function AdminDashboard() {
                     </svg>
                   </div>
                   <div>
-                    <div style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 700 }}
+                    <div style={{ fontFamily: "'Syne Variable', sans-serif", fontWeight: 700 }}
                       className="text-lg text-[#141414]">Generate with Claude AI</div>
                     <div className="mt-0.5 text-sm text-[#141414]/60">Draft a full case study narrative instantly</div>
                   </div>

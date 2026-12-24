@@ -1,84 +1,42 @@
 import { useRef, useState } from 'react'
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
-import { useMotionPreference as useReducedMotion } from '../lib/motion.js'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { getPageContent } from '../lib/cms.js'
-import { Arrow, Burst } from './DesignMarks.jsx'
+import { useMotionPreference } from '../lib/motion.js'
+import { safeLink, escapeText, sanitizeRichText } from '../lib/richText.js'
+import SmartImage from './SmartImage.jsx'
+import ProjectLink from './ProjectLink.jsx'
+import { Arrow } from './DesignMarks.jsx'
 
-const ease = [0.22, 1, 0.36, 1]
-
-function HeroCollage({ hero }) {
-  const [casual, setCasual] = useState(false)
-  const reduced = useReducedMotion()
-  const mx = useMotionValue(0)
-  const my = useMotionValue(0)
-  const x = useSpring(mx, { stiffness: 100, damping: 22 })
-  const y = useSpring(my, { stiffness: 100, damping: 22 })
-  const rotate = useTransform(x, [-24, 24], [-3, 3])
-
-  function move(event) {
-    if (reduced || event.pointerType === 'touch') return
-    const rect = event.currentTarget.getBoundingClientRect()
-    mx.set(((event.clientX - rect.left) / rect.width - 0.5) * 44)
-    my.set(((event.clientY - rect.top) / rect.height - 0.5) * 30)
-  }
-
-  return (
-    <div className="hero-collage" onPointerMove={move} onPointerLeave={() => { mx.set(0); my.set(0) }}>
-      <motion.div className="collage-art" style={reduced ? undefined : { x, y, rotate }} aria-hidden="true">
-        <img src={hero.artImage} alt="" fetchPriority="high" />
-        <span className="collage-art-caption">{hero.artCaption}</span>
-      </motion.div>
-      <motion.figure className="collage-portrait" style={reduced ? undefined : { x, y }}>
-        <div className="collage-portrait-image"><img src={casual ? hero.bottomImage || '/images/hero-bottom.jpg' : hero.topImage || '/images/hero-top.jpg'} alt={casual ? `Another side of ${hero.headline}` : hero.headline} style={{ objectPosition: `${(casual ? hero.bottomImageFocus : hero.topImageFocus)?.x ?? 50}% ${(casual ? hero.bottomImageFocus : hero.topImageFocus)?.y ?? 40}%` }} fetchPriority="high" /></div>
-        <figcaption><button type="button" onClick={() => setCasual(!casual)} aria-pressed={casual} aria-label={hero.portraitButtonLabel}><span>{casual ? hero.portraitAlternate : hero.portraitDefault}</span><span aria-hidden="true">↻</span></button></figcaption>
-      </motion.figure>
-      <motion.div className="collage-note" style={reduced ? undefined : { rotate }} aria-hidden="true">
-        <span>{hero.noteIntro}</span><strong>{hero.noteLineOne}<br />{hero.noteLineTwo}<br /><em>{hero.noteLineThree}</em></strong>
-        <svg viewBox="0 0 100 38" fill="none"><path d="M5 25C30-5 75 0 84 13c11 18-52 26-51 10C35 2 91 6 96 10" stroke="currentColor" strokeWidth="2" /></svg>
-      </motion.div>
-      <div className="collage-sticker" aria-hidden="true"><Burst /><span style={{ whiteSpace: 'pre-line' }}>{hero.sticker}</span></div>
-    </div>
-  )
-}
-
-export default function Hero() {
-  const ref = useRef(null)
-  const reduced = useReducedMotion()
-  const hero = getPageContent('hero')
+const rich = value => /<[a-z][\s\S]*>/i.test(value || '') ? sanitizeRichText(value) : String(value || '').split('\n\n').map(p => `<p>${escapeText(p).replace(/\n/g, '<br>')}</p>`).join('')
+export default function Hero({ project: firstProject, projects = [] }) {
+  const hero = getPageContent('hero'), workspace = getPageContent('workspace')
+  const reduced = useMotionPreference(), ref = useRef(null)
+  const [selected, setSelected] = useState(0)
+  const previews = projects.length ? projects.slice(0, 3) : firstProject ? [firstProject] : []
+  const project = previews[Math.min(selected, previews.length - 1)]
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const artY = useTransform(scrollYProgress, [0, 1], [0, -65])
-  const headline = String(hero.headline || 'Christopher Akpoguma').replace(/\s+/g, ' ').trim()
-  const expression = String(hero.expression || '').replace(/<[^>]*>/g, '').trim() || 'Design you\ncan feel.'
-  const headingLines = expression.split('\n').map(line => line.trim()).filter(Boolean)
-  const intro = String(hero.subtitle || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&')
-  const cvMatch = hero.cvUrl?.match(/\/file\/d\/([^/?#]+)/)
-  const cvUrl = cvMatch ? `https://drive.google.com/uc?export=download&id=${cvMatch[1]}` : hero.cvUrl
-
-  return (
-    <section ref={ref} className="poet-hero" aria-labelledby="hero-heading">
-      <div className="hero-topline">
-        <span><span className="availability-dot" />{hero.openTo || 'Open for a good collaboration'}</span>
-        <span>{hero.location} <span className="hero-timezone">↗ {hero.timezoneLabel}</span></span>
-      </div>
-      <div className="hero-composition">
-        <div className="hero-copy">
-          <motion.p initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="hero-intro">
-            {headline.replace(/\.$/, '')}.<br /><span>{hero.roleLabel}</span>
-          </motion.p>
-          <h1 id="hero-heading" className="hero-title" aria-label={headingLines.join(' ')}>{headingLines.map((line, index) => { const words = line.split(' '); const last = index === headingLines.length - 1; return <span className="hero-line" key={index}><motion.span initial={{ y: reduced ? 0 : '110%' }} animate={{ y: 0 }} transition={{ duration: reduced ? 0 : 0.48, delay: reduced ? 0 : 0.04 + index * 0.06, ease }}>{last ? <>{words.slice(0, -1).join(' ')}<em>{words[words.length - 1]}</em><Burst className="hero-title-burst" /></> : line}</motion.span></span> })}</h1>
-          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.45, ease }} className="hero-bottom-copy">
-            <p>{intro}</p>
-            <div className="hero-actions">
-              <a href="#work" className="poet-button poet-button-lime" data-track="hero-view-work">{hero.workCta} <Arrow /></a>
-              {cvUrl && <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-cv" data-track="hero-download-cv">{hero.cvLabel} ↗</a>}
-            </div>
-          </motion.div>
-        </div>
-        <motion.div className="hero-art-stage" initial={reduced ? false : { scale: 0.98, rotate: 1 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: reduced ? 0 : 0.5, ease }} style={reduced ? undefined : { y: artY }}>
-          <HeroCollage hero={hero} />
-        </motion.div>
-      </div>
-      <div className="hero-footnote"><span>{hero.focus}</span><a href="#work">{hero.scrollLabel} <span>↓</span></a></div>
-    </section>
-  )
+  const typeY = useTransform(scrollYProgress, [0, 1], [0, -55])
+  const previewY = useTransform(scrollYProgress, [0, 1], [0, -95])
+  const previewRotate = useTransform(scrollYProgress, [0, 1], [5, 0])
+  const lines = String(hero.expression || '').replace(/<[^>]*>/g, '').split('\n').filter(Boolean)
+  return <section id="intro" ref={ref} className="fig-hero" aria-labelledby="intro-heading">
+    <div className="fig-hero-meta"><p><strong>{hero.headline}</strong><span>{hero.roleLabel}</span></p><p><span>{hero.location}</span><span>{hero.timezoneLabel}</span></p></div>
+    <div className="fig-hero-composition">
+      <motion.h1 id="intro-heading" className="fig-hero-type" style={reduced ? undefined : { y: typeY }}>
+        {lines.map((line, i) => <span className="fig-line" key={i}>{i === lines.length - 1 ? (() => { const words = line.split(/\s+/); const last = words.pop(); return <>{words.join(' ')}{words.length > 0 && ' '}<span className="fig-line-mark">{last}<i /><i /><i /><i /></span></> })() : line}</span>)}
+      </motion.h1>
+      {project && <motion.aside className="fig-hero-link" style={reduced ? undefined : { y: previewY, rotate: previewRotate }} aria-label={project.title}>
+        <span className="fig-hero-link-tab">{String(selected + 1).padStart(2, '0')} / {project.title}</span>
+        <AnimatePresence mode="wait" initial={false}><motion.div key={project.slug} initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -8 }} transition={{ duration: .18 }}>
+        <ProjectLink to={`/work/${project.slug}`} className="fig-hero-link-card" aria-label={`Open case study: ${project.title}`} data-track={`hero-link-${project.slug}`}>
+          <SmartImage src={project.cover} alt={`${project.title} design preview`} priority sizes="(min-width: 900px) 30vw, 85vw" />
+          <span className="fig-hero-link-cta"><span>{getPageContent('work').projectCta}</span><Arrow /></span>
+        </ProjectLink>
+        </motion.div></AnimatePresence>
+        <div className="fig-preview-controls"><p className="fig-hero-annotation">{workspace.previewNote}</p>{previews.length > 1 && <div role="group" aria-label="Choose a project preview">{previews.map((p, i) => <button type="button" key={p.slug} aria-label={`Preview ${p.title}`} aria-pressed={selected === i} onClick={() => setSelected(i)}>{String(i + 1).padStart(2, '0')}</button>)}</div>}</div>
+      </motion.aside>}
+    </div>
+    <div className="fig-hero-bottom"><div className="fig-hero-description"><div dangerouslySetInnerHTML={{ __html: rich(hero.subtitle) }} /><p>{hero.focus}</p></div><div className="fig-hero-actions"><a href="#work" className="fig-btn fig-btn-primary">{hero.workCta}<Arrow /></a>{safeLink(hero.cvUrl) && <a href={safeLink(hero.cvUrl)} className="fig-btn fig-btn-secondary" target="_blank" rel="noopener noreferrer">{hero.cvLabel}<Arrow /></a>}</div></div>
+    <div className="fig-hero-footer"><a href="#work">{hero.scrollLabel}<span aria-hidden="true">↓</span></a><p>{hero.openTo}</p></div>
+  </section>
 }
