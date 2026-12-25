@@ -4,7 +4,7 @@
 .case-hero-copy, .case-hero-visual { min-width: 0; }
 .case-hero-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
 .case-hero-links a { display: inline-flex; align-items: center; gap: 16px; padding: 10px 0; font-size: 14px; font-weight: 500; border-bottom: 1px solid currentColor; }
-.case-hero-copy h1 { font: 600 clamp(48px, 6.3vw, 98px)/1.02 'Syne Variable', sans-serif; letter-spacing: -0.05em; text-wrap: balance; overflow-wrap: anywhere; }
+.case-hero-copy h1 { font: 600 clamp(48px, 6.3vw, 98px)/1.02 'Syne Variable', sans-serif; letter-spacing: -0.04em; text-wrap: balance; overflow-wrap: anywhere; }
 .case-hero-tagline { font-size: clamp(16px, 1.6vw, 23px); line-height: 1.5; max-width: 550px; margin-top: 25px; color: var(--hero-muted, #5e4b68); }
 .case-hero-disciplines { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .case-hero-disciplines > li > span { display: inline-block; font-size: 12px; padding: 7px 12px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 30px; }
@@ -33,15 +33,15 @@
 html.dark .case-story-nav a[aria-current] { color: var(--case-accent-glow, #c7a5fa); }
 .case-chapters { max-width: 1520px; margin: auto; padding: 85px clamp(24px, 4vw, 64px); border-top: 1px solid var(--poet-line); }
 .case-section-intro { margin-bottom: 65px; }
-.case-section-intro > h2 { font: 600 clamp(38px, 5vw, 70px)/1.04 'Syne Variable', sans-serif; letter-spacing: -0.045em; }
+.case-section-intro > h2 { font: 600 clamp(38px, 5vw, 70px)/1.04 'Syne Variable', sans-serif; letter-spacing: -0.04em; }
 .case-section-intro > h2 > span { color: var(--poet-muted); }
 .case-chapter { display: grid; grid-template-columns: 1fr 1.5fr; gap: 35px 7vw; padding-top: 40px; margin-top: 45px; border-top: 1px solid var(--poet-line); }
 .case-chapter-heading > span { display: inline-block; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--case-accent-ink, var(--poet-muted)); margin-bottom: 18px; }
 .case-chapter-heading > h3 { font: 500 clamp(27px, 3vw, 42px)/1.14 'Syne Variable', sans-serif; letter-spacing: -0.035em; max-width: 16ch; }
-.case-chapter-body { font-size: 16px; line-height: 1.85; max-width: 72ch; }
+.case-chapter-body { font-size: 16px; line-height: 1.85; max-width: 66ch; }
 .case-chapter-body p { margin-bottom: 1.2em; }
 .case-chapter-takeaway { margin-top: 28px; padding: 22px 24px; background: color-mix(in srgb, var(--case-accent, #6535c5) 8%, var(--poet-paper)); border-radius: 5px; font-size: 15px; line-height: 1.7; }
-.case-chapter-takeaway > span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--poet-muted); margin-bottom: 9px; }
+.case-chapter-takeaway > span { display: block; font-weight: 600; color: color-mix(in srgb, var(--case-accent-ink, #6535c5) 70%, #160d1d); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;  margin-bottom: 9px; }
 .case-chapter-visual { grid-column: 1 / -1; margin-top: 7px; }
 .case-visuals { max-width: 1520px; margin: auto; padding: 70px clamp(24px, 4vw, 64px) 90px; }
 .case-visuals-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
@@ -58,7 +58,7 @@ html.dark .case-story-nav a[aria-current] { color: var(--case-accent-glow, #c7a5
 .case-visuals-thumbnails button > span { font-size: 12px; }
 .case-visuals-video-thumb { display: flex; height: 100%; align-items: center; justify-content: center; gap: 6px; background: #241a2c; color: #f5f1e9; border-radius: 2px; }
 .poet-case-study .case-prose :is(p,li) { line-height: 1.85; }
-.poet-case-study .case-snapshot dd { max-width: 70ch; }
+.poet-case-study .case-snapshot dd { max-width: 66ch; }
 .poet-case-study .case-evidence { border-left: none; background: color-mix(in srgb, var(--case-accent, #6535c5) 6%, var(--poet-paper)); padding: 18px 22px; border-radius: 4px; }
 @media (max-width: 1000px) {
   .case-hero-grid { grid-template-columns: 1fr 0.9fr; gap: 30px; }
@@ -92,7 +92,7 @@ html.dark .case-story-nav a[aria-current] { color: var(--case-accent-glow, #c7a5
 }
 @media (prefers-reduced-motion: reduce) { .case-media-open:is(:hover, :focus-visible) .case-media-zoom { transform: none; } }
 
-.case-evidence-steps { display: grid; gap: 24px; min-width: 0; max-width: 72ch; }
+.case-evidence-steps { display: grid; gap: 24px; min-width: 0; max-width: 66ch; }
 .case-evidence-steps dt { margin-bottom: 8px; color: var(--poet-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .case-evidence-steps dd { margin: 0; font-size: 16px; line-height: 1.85; overflow-wrap: anywhere; }
 .case-evidence-steps > div:last-child { padding: 20px; border-radius: 4px; background: color-mix(in srgb, var(--case-accent) 6%, var(--poet-paper)); }
@@ -110,7 +110,7 @@ html.dark .case-accent-text { color: var(--case-accent-glow); }
 
 /* ─── Pull quote: Syne has no italic, so emphasis comes from scale ─── */
 .case-quote-mark { position: absolute; top: -0.42em; left: -0.04em; font: 600 clamp(7rem, 13vw, 12rem)/1 'Syne Variable', sans-serif; color: var(--case-accent); opacity: 0.18; pointer-events: none; }
-.case-pull-quote { padding-top: 0.75em; font-size: clamp(1.9rem, 4.2vw, 3.6rem); line-height: 1.14; letter-spacing: -0.035em; font-weight: 500; font-style: normal; text-wrap: balance; }
+.case-pull-quote { padding-top: 0.75em; font-size: clamp(1.9rem, 4.2vw, 3.6rem); line-height: 1.24; letter-spacing: -0.035em; font-weight: 500; font-style: normal; text-wrap: balance; }
 
 /* ─── Evidence behind the decisions, collapsed by default ─── */
 .case-evidence-details { margin-top: 28px; border: 1px solid var(--poet-line); border-radius: 24px; overflow: hidden; }
@@ -141,9 +141,11 @@ html.dark .case-signoff a { color: var(--case-accent-glow); }
 
 /* LEMA: a calm admin canvas */
 .case-theme-lema .case-hero::before { inset: 0; background:
-  linear-gradient(#15203312 1px, transparent 1px) 0 0 / 40px 40px,
-  linear-gradient(90deg, #15203312 1px, transparent 1px) 0 0 / 40px 40px;
-  -webkit-mask: linear-gradient(90deg, transparent 20%, #000 70%); mask: linear-gradient(90deg, transparent 20%, #000 70%); }
+  linear-gradient(#1520332b 1px, transparent 1px) 0 0 / 36px 36px,
+  linear-gradient(90deg, #1520332b 1px, transparent 1px) 0 0 / 36px 36px,
+  linear-gradient(#15203314 1px, transparent 1px) 0 0 / 9px 9px;
+  -webkit-mask: linear-gradient(90deg, #0006 0%, #000 55%); mask: linear-gradient(90deg, #0006 0%, #000 55%); }
+.case-theme-lema .case-hero::after { top: 0; bottom: 0; right: 0; width: 6px; background: #152033; }
 .case-theme-lema .case-hero-visual .case-media-surface { background: #ffffff; box-shadow: 0 18px 50px -22px #15203355; border-radius: 10px; }
 
 /* Landmark Events: night out, ticket perforation */
@@ -153,7 +155,7 @@ html.dark .case-signoff a { color: var(--case-accent-glow); }
 
 /* FlySmart: open sky and a flight path */
 .case-theme-flysmart .case-hero::before { inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='420' viewBox='0 0 900 420' fill='none'%3E%3Cpath d='M-20 380C180 300 260 120 470 150s300-90 450-160' stroke='%230c2437' stroke-opacity='.22' stroke-width='2' stroke-dasharray='2 12' stroke-linecap='round'/%3E%3Ccircle cx='470' cy='150' r='5' fill='%230c2437' fill-opacity='.3'/%3E%3C/svg%3E") right 8% top 40px / min(900px, 80%) auto no-repeat; }
-.case-theme-flysmart .case-hero-visual .case-media-surface { background: #f4f9fe; }
+.case-theme-flysmart .case-hero-visual .case-media-surface { background: #ffffff; padding: 14px; border-radius: 14px; box-shadow: 0 22px 50px -26px #0c243766; }
 
 /* We Are Wear: a woven, warm textile */
 .case-theme-wear .case-hero::before { inset: 0; background:
@@ -164,6 +166,9 @@ html.dark .case-signoff a { color: var(--case-accent-glow); }
 /* Nara: violet field and Adire-style ripples */
 .case-theme-nara .case-hero::before { inset: 0; background: repeating-radial-gradient(circle at 88% 18%, #ffffff1f 0 1.5px, transparent 2px 30px); -webkit-mask: radial-gradient(circle at 88% 18%, #000 0 45%, transparent 75%); mask: radial-gradient(circle at 88% 18%, #000 0 45%, transparent 75%); }
 .case-theme-nara .case-hero-visual .case-media-surface { background: transparent; }
+.case-theme-nara .case-hero::after { width: clamp(160px, 22vw, 320px); aspect-ratio: 1; right: max(2vw, calc((100vw - 1392px) / 2 - 40px)); top: 80px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ecff9a, #d6f55a 55%, #b8db2c); box-shadow: 0 30px 60px -30px #0b0630aa; z-index: -1; }
+.case-theme-nara .case-hero-disciplines > li > span { background: #d6f55a; color: #1b1240; border-color: transparent; font-weight: 500; }
+.case-theme-nara .case-stat-value { color: #d6f55a; }
 
 @media (prefers-reduced-motion: reduce) { .case-evidence-details > summary > svg { transition: none; } }
 @media (max-width: 767px) {
@@ -171,3 +176,41 @@ html.dark .case-signoff a { color: var(--case-accent-glow); }
   .case-evidence-list { padding: 4px 18px 22px; }
   .case-theme-citizen .case-hero::before { -webkit-mask: linear-gradient(180deg, transparent 45%, #000 95%); mask: linear-gradient(180deg, transparent 45%, #000 95%); }
 }
+
+/* ─── Product world carried below the hero ─── */
+.poet-case-study .case-visuals { position: relative; isolation: isolate; }
+.poet-case-study .case-visuals::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: var(--case-tint, transparent); }
+.case-theme-lema .case-visuals::before { background: linear-gradient(#15203310 1px, transparent 1px) 0 0 / 36px 36px, linear-gradient(90deg, #15203310 1px, transparent 1px) 0 0 / 36px 36px, var(--case-tint); }
+.case-theme-citizen .case-visuals::before { background: repeating-conic-gradient(#ffe2bd 0 25%, transparent 0 50%) 0 0 / 64px 64px, var(--case-tint); }
+.case-theme-nara .case-visuals::before { background: repeating-radial-gradient(circle at 100% 0%, #5b3df514 0 1.5px, transparent 2px 30px), var(--case-tint); }
+html.dark .poet-case-study .case-visuals::before { opacity: 0.08; }
+.poet-case-study .case-section-intro > h2 > span, .poet-case-study .case-section-intro > h2 > em { color: var(--case-accent-ink, var(--poet-muted)); font-style: normal; }
+html.dark .poet-case-study .case-section-intro > h2 > span, html.dark .poet-case-study .case-section-intro > h2 > em { color: var(--case-accent-glow); }
+.poet-case-study .case-chapter-takeaway { background: color-mix(in srgb, var(--case-tint, var(--case-accent)) 85%, var(--case-accent) 15%); }
+html.dark .poet-case-study .case-chapter-takeaway { background: color-mix(in srgb, var(--case-accent) 14%, transparent); }
+html.dark .poet-case-study .case-chapter-takeaway > span { color: var(--case-accent-glow); }
+.poet-case-study .case-evidence { background: var(--case-tint, color-mix(in srgb, var(--case-accent, #6535c5) 6%, var(--poet-paper))); }
+html.dark .poet-case-study .case-evidence { background: color-mix(in srgb, var(--case-accent) 12%, transparent); }
+
+/* ─── Deliverables, folded ─── */
+.case-deliverables { border: 1px solid var(--poet-line); border-radius: 24px; overflow: hidden; }
+.case-deliverables > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 18px 26px; cursor: pointer; list-style: none; font: 500 clamp(20px, 2vw, 26px)/1.2 'Syne Variable', sans-serif; letter-spacing: -0.03em; }
+.case-deliverables > summary::-webkit-details-marker { display: none; }
+.case-deliverables > summary:hover { color: var(--case-accent-ink); }
+.case-deliverables-count { color: var(--poet-muted); font-family: 'Geist Sans', sans-serif; font-size: 15px; letter-spacing: 0; }
+.case-deliverables > summary > svg { flex-shrink: 0; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.case-deliverables[open] > summary > svg { transform: rotate(180deg); }
+.case-deliverables ul { display: grid; gap: 10px 32px; padding: 4px 26px 26px; }
+@media (min-width: 900px) { .case-deliverables ul { grid-template-columns: 1fr 1fr; } }
+.case-deliverables li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.6; max-width: 60ch; }
+.case-deliverables li > svg { flex-shrink: 0; margin-top: 5px; color: var(--case-accent-ink); }
+html.dark .case-deliverables li > svg { color: var(--case-accent-glow); }
+
+/* ─── Video thumbnails show a frame, not a black box ─── */
+.case-visuals-video-thumb { position: relative; overflow: hidden; }
+.case-visuals-video-thumb > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8; pointer-events: none; }
+.case-visuals-video-thumb > svg { position: relative; filter: drop-shadow(0 1px 3px #0009); }
+
+/* ─── Comfortable tap targets for small text links ─── */
+.case-signoff a { min-height: 44px; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .case-deliverables > summary > svg { transition: none; } }

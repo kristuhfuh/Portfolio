@@ -7,6 +7,7 @@ import { projects as staticProjects } from '../data/projects.js'
 import { lemaProject } from '../data/lema.js'
 import { Arrow } from './DesignMarks.jsx'
 import ProjectLink from './ProjectLink.jsx'
+import OptimizedImage from './OptimizedImage.jsx'
 
 const majorProjects = new Set(['landmark-citizen-app', 'lema'])
 
@@ -47,7 +48,7 @@ function Project({ project, layoutIndex, featured, projectCta }) {
             hover: { y: -4, rotate: -0.35, scaleX: 1, scaleY: 1 },
             press: { y: 1, rotate: 0.2, scaleX: 1.012, scaleY: 0.975 },
           }} transition={{ type: 'spring', stiffness: 520, damping: 32, mass: 0.65 }}>
-          {cover ? <img src={normalizeDriveUrl(cover)} alt={`${project.title} - project preview`} loading="lazy" style={{ viewTransitionName: `project-${project.slug}` }} onError={e => { if (fallback && e.currentTarget.src !== new URL(fallback, window.location.href).href) e.currentTarget.src = fallback }} /> : <span className="project-placeholder">{project.title}</span>}
+          {cover ? <OptimizedImage src={cover} width={1280} sizes={featured ? '(min-width: 768px) 75vw, 92vw' : '(min-width: 768px) 45vw, 92vw'} alt={`${project.title} - project preview`} style={{ viewTransitionName: `project-${project.slug}` }} onError={e => { if (fallback && e.currentTarget.src !== new URL(fallback, window.location.href).href) e.currentTarget.src = fallback }} /> : <span className="project-placeholder">{project.title}</span>}
           {project.hoverVideo && <video ref={videoRef} src={normalizeDriveUrl(project.hoverVideo)} muted loop playsInline preload="none" aria-hidden="true" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setPlaying(false)} className={active && playing ? 'is-playing' : ''} />}
           <span className="project-index">{project.number} / {project.year}</span>
           <span className="project-open" aria-hidden="true"><span className="project-open-default">{projectCta}</span><span className="project-open-pending">Opening project…</span><Arrow /></span>

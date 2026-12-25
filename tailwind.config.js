@@ -24,7 +24,7 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       letterSpacing: {
-        tightest: '-0.045em',
+        tightest: '-0.04em',
         tighter2: '-0.03em',
       },
       fontSize: {

@@ -1,3 +1,4 @@
+import OptimizedImage from './OptimizedImage.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useMotionPreference as useReducedMotion } from '../lib/motion.js'
 import { getContactGallery, getPageContent, normalizeDriveUrl } from '../lib/cms.js'
@@ -19,7 +20,7 @@ function GalleryCard({ item, index, onSelect, fallbackCaption }) {
   return (
     <button type="button" className={`gallery-card ${playing ? 'is-playing' : ''}`} onClick={onSelect} onPointerEnter={play} onPointerLeave={stop} onFocus={play} onBlur={stop} aria-label={`Expand ${item.caption || `gallery image ${index + 1}`}`}>
       <span className="gallery-card-media">
-        {image && <img src={normalizeDriveUrl(image)} alt="" loading="lazy" draggable={false} />}
+        {image && <OptimizedImage src={image} width={640} sizes="(min-width: 768px) 25vw, 70vw" alt="" draggable={false} />}
         {video && <video ref={videoRef} src={normalizeDriveUrl(video)} poster={normalizeDriveUrl(image)} muted loop playsInline preload="none" aria-hidden="true" />}
         {!image && <span className="gallery-video-placeholder">{video ? 'Play film ↗' : 'Open image ↗'}</span>}
         <span className="gallery-expand"><Arrow /></span>

@@ -47,7 +47,7 @@ export default function Hero() {
   const ref = useRef(null)
   const reduced = useReducedMotion()
   const hero = getPageContent('hero')
-  const featured = getSelectedProjects().slice(0, 3)
+  const featured = getSelectedProjects().slice(0, 5)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const artY = useTransform(scrollYProgress, [0, 1], [0, -65])
   const headline = String(hero.headline || 'Christopher Akpoguma').replace(/\s+/g, ' ').trim()

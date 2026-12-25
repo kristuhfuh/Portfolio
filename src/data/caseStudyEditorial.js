@@ -21,10 +21,6 @@ const reviewedCopy = {
       {
         "value": "3",
         "label": "Released access modes: Open, Invite-Only, and Mixed"
-      },
-      {
-        "value": "1",
-        "label": "Released QR check-in workflow with offline mode"
       }
     ],
     "challenge": "Payment was identified as a point of friction in the journey review; no quantified drop-off analysis is included in this case."
@@ -33,19 +29,19 @@ const reviewedCopy = {
     "principles": {
       "2": {
         "title": "Make destructive choices deliberate.",
-        "body": "“Keep my account” receives primary emphasis to guard against accidental deletion. Intentional deletion must remain clearly labeled and easy to complete; that balance still needs validation."
+        "body": "“Keep my account” is the primary button, so an accidental tap keeps the account. “Delete my account” stays clearly labeled and easy to complete."
       }
     },
     "decisions": [
       {
         "chose": "An \"Order received\" button",
         "over": "Pickup codes",
-        "because": "The proposed flow removes a counter step. Staff can see the order, but that alone does not verify collection by the right guest. Recipient verification and accidental confirmation still need testing with guests and stall staff."
+        "because": "It removes a step at a busy counter, and staff already see the order on their screen. What still needs testing is listed under the evidence below."
       },
       {
         "chose": "The safe action as the primary button",
         "over": "The requested action as primary",
-        "because": "The intent is to prevent accidental cancellations and deletions. The destructive action remains labeled and available. Whether the emphasis obstructs an intentional deletion still needs testing."
+        "because": "It guards against accidental cancellations and deletions, while the destructive action stays labeled and available."
       }
     ],
     "chapters": {

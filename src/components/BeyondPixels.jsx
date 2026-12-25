@@ -1,3 +1,4 @@
+import OptimizedImage from './OptimizedImage.jsx'
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useMotionPreference } from '../lib/motion.js'
@@ -45,8 +46,10 @@ function PixelBox({ item, index }) {
       onMouseEnter={() => handleEnter(false)}
       onMouseLeave={handleLeave}
     >
-      <img
+      <OptimizedImage
         src={item.image}
+        width={640}
+        sizes="(min-width: 768px) 25vw, 50vw"
         alt={item.label}
         loading="lazy"
         className={`absolute inset-0 h-full w-full object-cover transition-transform duration-200 ${

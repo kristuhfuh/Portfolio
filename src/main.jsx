@@ -12,13 +12,18 @@ import './index.css'
 
 const root = ReactDOM.createRoot(document.getElementById('root'))
 
-// Wait for Supabase data before first render so all browsers see the latest content
-initCMS().then(() => {
-  root.render(
-    <React.StrictMode>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </React.StrictMode>
-  )
-})
+const app = () => (
+  <React.StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </React.StrictMode>
+)
+
+// Returning visitors render straight away from the cached content, then pick up
+// any newer content once Supabase answers. First-time visitors wait for it.
+let hasCache = false
+try { hasCache = Boolean(localStorage.getItem('cms_projects')) } catch { /* storage unavailable */ }
+if (hasCache) root.render(app())
+// A fresh element forces the tree to re-read the refreshed cache.
+initCMS().then(() => root.render(app()))

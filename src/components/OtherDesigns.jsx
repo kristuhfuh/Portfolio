@@ -1,3 +1,4 @@
+import OptimizedImage from './OptimizedImage.jsx'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useMotionPreference } from '../lib/motion.js'
@@ -20,8 +21,10 @@ function DesignCard({ item, index }) {
       onMouseLeave={() => setHovered(false)}
     >
       {src ? (
-        <img
+        <OptimizedImage
           src={src}
+          width={640}
+          sizes="(min-width: 768px) 30vw, 92vw"
           alt={item.title || 'Design'}
           className="h-full w-full object-cover"
           style={{

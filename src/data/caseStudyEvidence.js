@@ -42,4 +42,32 @@ export const caseStudyEvidence = {
       validation: 'The grouping is observable in the development build. It does not establish a reduction in publishing time or HR errors; the redesign remains in development and testing.',
     },
   ],
+  flysmart: [
+    {
+      title: 'Task-led navigation for each portal',
+      evidence: 'The team reviewed the proposed sidebar hierarchy for each portal and adopted it unchanged.',
+      decision: 'I gave each portal its own order of priorities: booking first for customers, orders first for merchants, fleet operations first for admins.',
+      validation: 'Adoption in review shows the structure held up with the team. Task success with real customers, merchants, and operators was not measured.',
+    },
+    {
+      title: 'Inventory merchants can trust',
+      evidence: 'The brief named inventory accuracy between the platform and merchants’ POS/ERP systems as an operational concern.',
+      decision: 'I surfaced sync status, the last sync time, and a force-sync control on the merchant dashboard.',
+      validation: 'The design makes the sync state visible. Whether it reduces stock errors was not measured.',
+    },
+  ],
+  nara: [
+    {
+      title: '“Safe to spend” as the headline',
+      evidence: 'A heuristic critique found that Home showed the ₦248,500 wallet as available to spend, though ₦80,000 of it was due for rent.',
+      decision: '“Safe to spend ₦168,500” became the headline on Home, Pay, and Withdraw, with the working shown underneath.',
+      validation: 'Nara is a concept. The change has not been tested with users, and partners are still to be confirmed.',
+    },
+    {
+      title: 'An assistant that advises, never trades',
+      evidence: 'No licensed research partner is confirmed, so any buy or sell call from the app would be an invented claim.',
+      decision: 'Analyst views come only from a named research partner. Nara’s AI summarises them and never rates a stock.',
+      validation: 'A regulatory review with a broker partner is still needed before launch.',
+    },
+  ],
 }

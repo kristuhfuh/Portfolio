@@ -87,12 +87,12 @@ function statLayout(count) {
   return () => 'md:col-span-2'
 }
 
-function OutcomeStats({ stats, intro, heading }) {
+function OutcomeStats({ stats, intro, heading, id }) {
   const publishedStats = (stats || []).filter(stat => !hasDraftText(stat.value) && !hasDraftText(stat.label))
   if (!publishedStats.length) return null
   const span = statLayout(publishedStats.length)
   return (
-    <section className="case-stats relative overflow-hidden border-t border-line py-24 text-cream dark:border-dark-line md:py-32">
+    <section id={id} className="case-stats relative overflow-hidden border-t border-line py-24 text-cream dark:border-dark-line md:py-32">
 
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="mb-16 max-w-3xl">
@@ -130,49 +130,26 @@ function OutcomeStats({ stats, intro, heading }) {
   )
 }
 
-// ─── Deliverables - list of what shipped ───
-function Deliverables({ items, accent }) {
+// ─── Deliverables - full list, folded away so the outcome reads first ───
+function Deliverables({ items }) {
   if (!items?.length) return null
   return (
-    <section className="border-t border-line py-24 dark:border-dark-line md:py-32">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <div className="sticky top-32">
-              <h2 className="display-lg text-[clamp(2rem,4vw,3.5rem)] text-ink dark:text-dark-ink">
-                What I delivered.
-              </h2>
-              <p className="mt-6 text-muted dark:text-dark-muted">
-                Design flows, systems, and handoff assets. Release status and measured results are described separately.
-              </p>
-            </div>
-          </div>
-          <div className="md:col-span-7 md:col-start-6">
-            <ul className="grid gap-3">
-              {items.map((item, i) => (
-                <motion.li
-                  key={i}
-                  initial={false}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: '-5%' }}
-                  transition={{ duration: 0.28, delay: i * 0.04 }}
-                  className="group flex items-center gap-4 rounded-xl border border-line bg-white/40 px-5 py-4 transition-all hover:border-transparent hover:bg-white/80 dark:border-dark-line dark:bg-white/[0.02] dark:hover:bg-white/[0.05]"
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-xs transition-all group-hover:border-transparent group-hover:text-cream dark:border-dark-line"
-                    style={{ '--hover-bg': accent }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = accent }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = '' }}
-                  >
-                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                  </span>
-                  <span className="text-ink dark:text-dark-ink">{item}</span>
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div className="mx-auto max-w-[1400px] px-6 pb-20 md:px-10 md:pb-28">
+      <details className="case-deliverables">
+        <summary>
+          <span>Everything I delivered <span className="case-deliverables-count">({items.length})</span></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 9l6 6 6-6" /></svg>
+        </summary>
+        <ul>
+          {items.map((item, i) => (
+            <li key={i}>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
   )
 }
 
@@ -334,13 +311,20 @@ export default function CaseStudy() {
   const decisions = project.decisions?.length ? project.decisions : notes.decisions
   const chapters = getCaseStudyChapters(project)
   const hasProblemSection = Boolean(String(project.challenge || '').replace(/<[^>]*>/g, '').trim())
-  const navigationSections = [{ id: 'snapshot', label: 'The short version' }, ...(hasProblemSection ? [{ id: 'problem', label: 'The problem' }] : []), ...((chapters.length || project.approach?.length) ? [{ id: 'process', label: 'Design story' }] : []), ...(decisions?.length ? [{ id: 'decisions', label: 'Key decisions' }] : []), { id: 'results', label: 'Results & lessons' }]
+  const hasContext = Boolean(String(project.overview || '').replace(/<[^>]*>/g, '').trim())
+  const hasGallery = (project.images?.length || 0) + (getCaseStudyChapters(project).filter(chapter => chapter.image || chapter.video).length) > 0
+  const navigationSections = [{ id: 'snapshot', label: 'The short version' }, ...(hasGallery ? [{ id: 'visuals', label: 'The work' }] : []), ...((hasContext || hasProblemSection) ? [{ id: hasContext ? 'context' : 'problem', label: 'The problem' }] : []), ...((chapters.length || project.approach?.length) ? [{ id: 'process', label: 'Design story' }] : []), ...(decisions?.length ? [{ id: 'decisions', label: 'Key decisions' }] : []), { id: 'results', label: 'Results & lessons' }]
   const wordCount = [project.overview, project.challenge, project.outcome, project.reflection, ...(project.approach || []), ...(project.chapters || []).map(c => c.body)].join(' ').replace(/<[^>]*>/g, '').split(/\s+/).length
   const readingTime = Math.max(1, Math.ceil(wordCount / 200))
   const next = getNextProject(slug)
   const accent = project.accent || '#6D28D9'
   const theme = getCaseStudyTheme(project)
-  const prose = 'space-y-5 text-lg leading-relaxed text-ink/85 dark:text-dark-ink/85 [&>p]:mb-4 [&>p:last-child]:mb-0 [&>b]:font-semibold [&>strong]:font-semibold [&_ul]:list-disc [&_ul]:space-y-3 [&_ul]:pl-5'
+  const plainText = value => String(value || '').replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
+  const quoteKey = plainText(project.pullQuote).slice(0, 60)
+  const showPullQuote = Boolean(quoteKey) && !plainText(project.reflection).includes(quoteKey) && !plainText(project.reception).includes(quoteKey)
+  const galleryImages = project.images?.length ? project.images : chapters.filter(chapter => chapter.image || chapter.video).map(chapter => ({ url: chapter.video || chapter.image, type: chapter.video ? 'video' : 'image', caption: chapter.title }))
+  const publishedStats = (project.outcomeStats || []).filter(stat => !hasDraftText(stat.value) && !hasDraftText(stat.label))
+  const prose = 'max-w-[68ch] space-y-5 text-lg leading-relaxed text-ink/85 dark:text-dark-ink/85 [&>p]:mb-4 [&>p:last-child]:mb-0 [&>b]:font-semibold [&>strong]:font-semibold [&_ul]:list-disc [&_ul]:space-y-3 [&_ul]:pl-5'
 
   return (
     <article className={`poet-case-study case-theme-${theme.key}`} key={slug} style={theme.style}>
@@ -349,10 +333,10 @@ export default function CaseStudy() {
       <CaseStudyOverview project={project} hideProblem={hasProblemSection} />
 
       {/* The work leads: the gallery sits straight after the short version. */}
-      <CaseStudyGallery images={project.images} title={project.title} />
+      <CaseStudyGallery images={galleryImages} title={project.title} />
 
       {project.overview && (
-        <StoryBlock heading="The brief, and my part in it.">
+        <StoryBlock id="context" heading="The brief, and my part in it.">
           <div className={prose} dangerouslySetInnerHTML={{ __html: richHtml(project.overview) }} />
         </StoryBlock>
       )}
@@ -392,20 +376,25 @@ export default function CaseStudy() {
         </StoryBlock>
       )}
 
-      {project.pullQuote && <PullQuote quote={project.pullQuote} accent={accent} />}
+      {showPullQuote && <PullQuote quote={project.pullQuote} accent={accent} />}
 
       <DecisionsTable decisions={decisions} accent={accent} slug={slug} />
 
       <div id="results" className="case-results">
-        {project.outcome && (
-          <StoryBlock heading="What changed.">
-            <div className={prose} dangerouslySetInnerHTML={{ __html: richHtml(project.outcome) }} />
-          </StoryBlock>
+        {publishedStats.length > 0
+          ? <OutcomeStats stats={publishedStats} intro={project.statusNote} heading="What changed." />
+          : project.outcome && <StoryBlock heading="What changed."><div className={prose} dangerouslySetInnerHTML={{ __html: richHtml(project.outcome) }} /></StoryBlock>}
+
+        {publishedStats.length > 0 && project.outcome && (
+          <section className="case-outcome-detail border-t border-line dark:border-dark-line" aria-label="Outcome detail">
+            <div className="mx-auto grid max-w-[1400px] gap-10 px-6 py-20 md:grid-cols-12 md:px-10 md:py-24">
+              <div className={`md:col-span-8 md:col-start-5 ${prose}`} dangerouslySetInnerHTML={{ __html: richHtml(project.outcome) }} />
+            </div>
+          </section>
         )}
 
         <CaseStudyComparisons items={project.comparisons} />
-        <Deliverables items={project.deliverables} accent={accent} />
-        <OutcomeStats stats={project.outcomeStats} intro={project.statusNote} heading="What the work covers." />
+        <Deliverables items={project.deliverables} />
         <Reception quote={project.reception} accent={accent} attribution={project.receptionAttribution} requireAttribution={slug === 'landmark-events'} />
 
         {project.reflection && (

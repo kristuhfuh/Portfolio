@@ -135,14 +135,14 @@ export default function Contact() {
       <div className="relative mx-auto max-w-[1400px] px-6 py-6 md:px-10 md:py-8">
 
         {/* Headline - line curtain reveal, driven by CMS */}
-        <h2 className="display-hero text-[clamp(3rem,9.5vw,9rem)] leading-[0.9]">
+        <h2 className="display-hero text-[clamp(3rem,9.5vw,9rem)] leading-[0.9]" aria-label={headingLines.join(' ')}>
           {headingLines.map((line, i) => (
             <LineReveal
               key={i}
               delay={i * 0.05}
               className={i === 1 && headingLines.length >= 3 ? 'text-accentSoft' : ''}
             >
-              {line}
+              {line}{i < headingLines.length - 1 ? ' ' : ''}
             </LineReveal>
           ))}
         </h2>
